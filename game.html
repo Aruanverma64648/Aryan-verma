@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Boxing Punch Speed Game</title>
+  <style>
+    body {
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { margin-top: 20px; }
+    #score { font-size: 40px; margin: 20px 0; }
+    #timer { font-size: 24px; margin-bottom: 30px; }
+    button {
+      padding: 20px 40px;
+      font-size: 24px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .support {
+      margin-top: 40px;
+      font-size: 16px;
+      color: yellow;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🥊 Boxing Punch Speed Game</h1>
+<p>Tap the button as fast as you can in 30 seconds!</p>
+<h2 id="score">0</h2>
+<h3 id="timer">30s</h3>
+
+<button onclick="punch()">PUNCH</button>
+
+<div class="support">
+  ❤️ Support me: <a href="https://www.buymeacoffee.com/" target="_blank" style="color:yellow">Donate</a>
+</div>
+
+<script>
+let score = 0;
+let timeLeft = 30;
+let timerInterval;
+
+function startTimer() {
+  document.getElementById("timer").innerText = timeLeft + "s";
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    document.getElementById("timer").innerText = timeLeft + "s";
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("Time's up! Your score: " + score);
+      score = 0;
+      timeLeft = 30;
+      document.getElementById("score").innerText = score;
+      document.getElementById("timer").innerText = timeLeft + "s";
+    }
+  }, 1000);
+}
+
+function punch() {
+  score++;
+  document.getElementById("score").innerText = score;
+}
+
+// Start timer on first punch
+document.querySelector("button").addEventListener("click", function() {
+  if (!timerInterval) startTimer();
+});
+</script>
+
+</body>
+</html>
